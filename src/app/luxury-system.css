@@ -311,3 +311,24 @@ input,select,textarea{border-radius:9px}button,a{transition-timing-function:cubi
 @media (max-width: 420px) {
   .public-site.home-site .vistar-hero-art { min-height: 470px !important; }
 }
+
+
+/* Mobile shopping action, blue menu icon, and raised floating heart. */
+.mobile-shop-link { display: none; }
+@media (max-width: 760px) {
+  .site-header .header-cta { display: none !important; }
+  .site-header .hamburger { color: #1f4fd8 !important; }
+  .site-nav .mobile-shop-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    border: 1px solid #f1c43c;
+    background: linear-gradient(135deg, #ffda62, #ffc33d);
+    color: #0b1b4d;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .site-nav .mobile-shop-link:hover { background: #ffc844; color: #0b1b4d; }
+  .public-site.home-site .hero-float-one { top: calc(18% - 20px) !important; }
+}

@@ -58,6 +58,9 @@ export function PublicHeader() {
               </Link>
             );
           })}
+          <Link className="mobile-shop-link" href="/#products" onClick={() => setOpen(false)}>
+            Shop cards <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </nav>
         <Link className="header-cta" href="/#products">
           Shop cards <ArrowRight size={15} aria-hidden="true" />
