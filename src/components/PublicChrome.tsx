@@ -110,8 +110,8 @@ export function PublicFooter() {
           <li><Link href="/admin">Platform sign in</Link></li>
         </ul></nav>
         <div className="footer__col"><h4>Connect</h4><ul>
-          <li><a className="footer__social" href={whatsappHref} target="_blank" rel="noopener noreferrer"><MessageCircle size={19} aria-hidden="true"/>WhatsApp · +91 90496 71938</a></li>
-          <li><a className="footer__social" href="https://www.instagram.com/explorewithvarad/" target="_blank" rel="noopener noreferrer"><Instagram size={19} aria-hidden="true"/>Instagram · @explorewithvarad</a></li>
+          <li><a className="footer__social" href={whatsappHref} target="_blank" rel="noopener noreferrer"><MessageCircle size={19} aria-hidden="true"/>WhatsApp</a></li>
+          <li><a className="footer__social" href="https://www.instagram.com/explorewithvarad/" target="_blank" rel="noopener noreferrer"><Instagram size={19} aria-hidden="true"/>Instagram</a></li>
         </ul></div>
       </div>
       <div className="footer__bottom">
