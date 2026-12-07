@@ -165,3 +165,8 @@
 @media(max-width:1050px){.home-site .vistar-hero-art{min-height:540px}.home-site .podium{bottom:14%;width:98%}}
 @media(max-width:760px){.home-site .vistar-hero-art{min-height:500px;max-width:520px;margin:12px auto 0;padding-bottom:52px}.home-site .podium{bottom:20%;width:96%}.home-site .podium__card{width:min(81%,405px)!important}.home-site .hero-slide-controls{bottom:0;gap:7px}.home-site .hero-slide-controls button{width:32px;height:32px}}
 @media(max-width:420px){.home-site .vistar-hero-art{min-height:470px}.home-site .hero-slide-controls{gap:5px;padding-inline:7px}}
+
+
+@media (max-width: 760px) {
+  .home-site .hero-float-one { top: calc(25% - 20px); }
+}

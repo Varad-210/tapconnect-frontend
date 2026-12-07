@@ -2224,3 +2224,23 @@ textarea::placeholder {
 .site-footer .footer-link-group a.footer-social svg{width:18px;height:18px;flex:none}
 .site-footer .footer-link-group a.footer-social[href*="wa.me"]:hover{color:#43c36b}
 .site-footer .footer-link-group a.footer-social[href*="instagram.com"]:hover{color:#d6249f}
+
+
+/* Mobile shop action lives in the expanded menu; keep the header focused. */
+.mobile-shop-link { display: none; }
+@media (max-width: 1200px) {
+  .site-header .header-cta { display: none !important; }
+  .site-header .hamburger { color: #1f4fd8 !important; }
+  .site-nav .mobile-shop-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    border: 1px solid #f1c43c;
+    background: linear-gradient(135deg, #ffda62, #ffc33d);
+    color: #0b1b4d;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .site-nav .mobile-shop-link:hover { background: #ffc844; color: #0b1b4d; }
+}
