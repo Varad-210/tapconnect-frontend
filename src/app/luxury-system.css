@@ -300,3 +300,14 @@ input,select,textarea{border-radius:9px}button,a{transition-timing-function:cubi
   width: 100% !important;
   margin: 0 !important;
 }
+
+/* Larger hero cards, without the separate dark oval beneath the podium. */
+.public-site.home-site .podium__card { width: 81% !important; }
+.public-site.home-site .vistar-hero-art::after { display: none !important; content: none !important; }
+@media (max-width: 760px) {
+  .public-site.home-site .vistar-hero-art { min-height: 500px !important; }
+  .public-site.home-site .podium__card { width: min(81%, 405px) !important; }
+}
+@media (max-width: 420px) {
+  .public-site.home-site .vistar-hero-art { min-height: 470px !important; }
+}
