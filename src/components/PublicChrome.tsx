@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, Menu, MessageCircle, ShoppingBag, X } from "lucide-react";
+import { ArrowRight, Instagram, Menu, MessageCircle, ShoppingBag, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 
 const navigation = [
@@ -83,10 +83,8 @@ export function PublicHeader() {
 }
 
 export function PublicFooter() {
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
-  const whatsappHref = whatsappNumber
-    ? `https://wa.me/${whatsappNumber}?text=Hi%20Vistar%2C%20I%27d%20like%20to%20know%20more%20about%20your%20cards`
-    : "/#contact";
+  const whatsappNumber = "919049671938";
+  const whatsappHref = `https://wa.me/${whatsappNumber}?text=Hi%20Vistar%2C%20I%27d%20like%20to%20know%20more%20about%20your%20cards`;
   return (
     <footer className="site-footer">
       <div className="footer__inner">
@@ -109,7 +107,8 @@ export function PublicFooter() {
           <li><Link href="/admin">Platform sign in</Link></li>
         </ul></nav>
         <div className="footer__col"><h4>Connect</h4><ul>
-          <li><a className="footer__social" href={whatsappHref} target={whatsappNumber ? "_blank" : undefined} rel={whatsappNumber ? "noopener noreferrer" : undefined}><MessageCircle size={19} aria-hidden="true"/>{whatsappNumber ? "WhatsApp" : "Contact Vistar"}</a></li>
+          <li><a className="footer__social" href={whatsappHref} target="_blank" rel="noopener noreferrer"><MessageCircle size={19} aria-hidden="true"/>WhatsApp · +91 90496 71938</a></li>
+          <li><a className="footer__social" href="https://www.instagram.com/explorewithvarad/" target="_blank" rel="noopener noreferrer"><Instagram size={19} aria-hidden="true"/>Instagram · @explorewithvarad</a></li>
         </ul></div>
       </div>
       <div className="footer__bottom">
