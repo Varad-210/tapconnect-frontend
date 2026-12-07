@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, Menu, ShoppingBag, X } from "lucide-react";
+import { ArrowRight, Instagram, Menu, MessageCircle, ShoppingBag, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 
 const navigation = [
@@ -125,6 +125,13 @@ export function PublicFooter() {
             <Link href="/track-order">Track an order</Link>
             <Link href="/cart">Shopping bag</Link>
             <Link href="/admin">Platform sign in</Link>
+          </nav>
+        </section>
+        <section className="footer-link-group" aria-labelledby="footer-connect">
+          <h2 id="footer-connect">Connect</h2>
+          <nav aria-label="Connect with Vistar">
+            <a className="footer-social" href="https://wa.me/919049671938?text=Hi%20Vistar%2C%20I%27d%20like%20to%20know%20more%20about%20your%20cards" target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" />WhatsApp · +91 90496 71938</a>
+            <a className="footer-social" href="https://www.instagram.com/explorewithvarad/" target="_blank" rel="noopener noreferrer"><Instagram size={18} aria-hidden="true" />Instagram · @explorewithvarad</a>
           </nav>
         </section>
       </div>
