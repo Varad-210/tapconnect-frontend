@@ -278,8 +278,8 @@ export default function ReviewAssistant({
             <GoogleLogo size={24} />
           </span>
           <div>
-            <p>GOOGLE 5-STAR REVIEWS</p>
-            <h2 id="review-assistant-title">Review Assistant</h2>
+            <p>WRITE FROM A REAL CUSTOMER EXPERIENCE</p>
+            <h2 id="review-assistant-title">AI Review Generator</h2>
           </div>
           <button
             className="review-assistant-close"
@@ -421,8 +421,8 @@ export default function ReviewAssistant({
           {/* 3 Review suggestions */}
           <div className="review-draft-list" aria-live="polite">
             <div className="review-draft-heading">
-              <strong>Select your preferred 5-star review:</strong>
-              <span className="review-hint-sub">Tap card to select · Editable</span>
+              <strong>Choose the draft that sounds like you:</strong>
+              <span className="review-hint-sub">Select, edit and make it your own</span>
             </div>
 
             {drafts.map((draft, index) => {
@@ -511,7 +511,7 @@ export default function ReviewAssistant({
             <span className="review-button-main-text">
               {redirecting
                 ? "Copied! Opening Google..."
-                : "Copy Review & Open Google (5★)"}
+              : "Copy your review & open Google"}
             </span>
             <ExternalLink size={16} />
           </button>

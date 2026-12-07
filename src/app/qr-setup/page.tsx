@@ -1,2 +1,5 @@
-import { SetupPage } from "@/components/HowItWorks";
-export default function Page(){return <SetupPage kind="qr"/>}
+import { redirect } from "next/navigation";
+
+export default function Page() {
+  redirect("/how-it-works#qr-setup");
+}
