@@ -27,8 +27,10 @@ export default function ActivatePage() {
   const { code } = useParams<{ code: string }>();
   const router = useRouter();
   const [key, setKey] = useState("");
+  const [currentPin, setCurrentPin] = useState("");
   const [pin, setPin] = useState("");
   const [needsPin, setNeedsPin] = useState(true);
+  const [requiresPinChange, setRequiresPinChange] = useState(false);
   const [name, setName] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("☕ Cafe & Bakery");
   const [customCategory, setCustomCategory] = useState("");
@@ -44,7 +46,11 @@ export default function ActivatePage() {
     fetch(`/api/assets/${code}/activation-info`)
       .then((r) => r.json())
       .then((d) => {
-        if (typeof d.requiresPinSetup === "boolean") setNeedsPin(d.requiresPinSetup);
+        if (typeof d.requiresPinSetup === "boolean" || typeof d.requiresPinChange === "boolean") {
+          const needsNewPin = Boolean(d.requiresPinSetup || d.requiresPinChange);
+          setNeedsPin(needsNewPin);
+          setRequiresPinChange(Boolean(d.requiresPinChange));
+        }
       })
       .catch(() => {});
   }, [code]);
@@ -73,6 +79,7 @@ export default function ActivatePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           activationCode: key,
+          currentPin: requiresPinChange ? currentPin : undefined,
           pin: pin || undefined,
           businessName: name,
           category: finalCategory,
@@ -113,20 +120,15 @@ export default function ActivatePage() {
           />
         </div>
 
-        <div className="field">
-          <label>Business name <span style={{ color: "#dc2626" }}>*</span></label>
-          <input
-            required
-            minLength={2}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Your business name"
-          />
-        </div>
-
+        {requiresPinChange && (
+          <div className="field">
+            <label>Default PIN from your credential sheet <span style={{ color: "#dc2626" }}>*</span></label>
+            <input required inputMode="numeric" pattern="[0-9]{4}" maxLength={4} value={currentPin} onChange={(e) => setCurrentPin(e.target.value.replace(/\D/g, "").slice(0, 4))} placeholder="••••" autoComplete="one-time-code" />
+          </div>
+        )}
         {needsPin ? (
           <div className="field">
-            <label>Set a four-digit editing PIN <span style={{ color: "#dc2626" }}>*</span></label>
+            <label>{requiresPinChange ? "Choose your new private PIN" : "Set a four-digit editing PIN"} <span style={{ color: "#dc2626" }}>*</span></label>
             <input
               required
               inputMode="numeric"
@@ -142,6 +144,11 @@ export default function ActivatePage() {
             A unique editing PIN is already secured for this card. Use the one-time credential sheet provided with it.
           </div>
         )}
+
+        <div className="field">
+          <label>Business name <span style={{ color: "#dc2626" }}>*</span></label>
+          <input required minLength={2} value={name} onChange={(e) => setName(e.target.value)} placeholder="Your business name" />
+        </div>
 
         {/* Compulsory Category Selection */}
         <div className="field">
